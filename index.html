@@ -1,0 +1,599 @@
+
+<title>CarSpot — Politique de Confidentialité</title>
+<style>
+  :root {
+    --bg:        #0E1530;
+    --surface:   #151E3F;
+    --border:    #1E2D5A;
+    --gold:      #E8C77E;
+    --gold-dim:  #C4A35A;
+    --teal:      #34E7E4;
+    --teal-dim:  #1ABBB8;
+    --text:      #E8EAF2;
+    --text-muted:#7A8BB0;
+    --text-dim:  #4A5A80;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg:        #F4F6FC;
+      --surface:   #FFFFFF;
+      --border:    #D0D8EC;
+      --gold:      #9A7230;
+      --gold-dim:  #7A5618;
+      --teal:      #0A8886;
+      --teal-dim:  #076A68;
+      --text:      #0E1530;
+      --text-muted:#4A5A80;
+      --text-dim:  #8A9AC0;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg:        #F4F6FC;
+    --surface:   #FFFFFF;
+    --border:    #D0D8EC;
+    --gold:      #9A7230;
+    --gold-dim:  #7A5618;
+    --teal:      #0A8886;
+    --teal-dim:  #076A68;
+    --text:      #0E1530;
+    --text-muted:#4A5A80;
+    --text-dim:  #8A9AC0;
+  }
+  :root[data-theme="dark"] {
+    --bg:        #0E1530;
+    --surface:   #151E3F;
+    --border:    #1E2D5A;
+    --gold:      #E8C77E;
+    --gold-dim:  #C4A35A;
+    --teal:      #34E7E4;
+    --teal-dim:  #1ABBB8;
+    --text:      #E8EAF2;
+    --text-muted:#7A8BB0;
+    --text-dim:  #4A5A80;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  header {
+    padding: 56px 24px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(52,231,228,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .logo-mark {
+    width: 40px; height: 40px;
+    background: var(--gold);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .logo-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  h1 {
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 700;
+    color: var(--text);
+    text-wrap: balance;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+  .meta span {
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  /* Layout */
+  .wrapper {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* TOC */
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 40px 0;
+  }
+  nav.toc h2 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  nav.toc ol {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 6px 24px;
+    counter-reset: toc;
+  }
+  nav.toc li { counter-increment: toc; }
+  nav.toc a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    transition: color 0.15s;
+  }
+  nav.toc a::before {
+    content: counter(toc, decimal-leading-zero);
+    font-size: 11px;
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  nav.toc a:hover { color: var(--gold); }
+
+  /* Sections */
+  section {
+    margin-top: 52px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  section:first-of-type { border-top: none; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 20px;
+    text-wrap: balance;
+    letter-spacing: -0.3px;
+  }
+  p { color: var(--text); margin-bottom: 14px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* Data table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+    overflow-x: auto;
+    display: block;
+  }
+  .data-table th {
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text);
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+  .tag-gold { background: rgba(232,199,126,0.12); color: var(--gold); }
+  .tag-teal { background: rgba(52,231,228,0.1); color: var(--teal); }
+  .tag-muted { background: rgba(122,139,176,0.12); color: var(--text-muted); }
+
+  /* Rights grid */
+  .rights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .right-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .right-card .icon {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .right-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .right-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* Third parties */
+  .party {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .party:last-child { border-bottom: none; }
+  .party-icon {
+    width: 36px; height: 36px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .party-info h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .party-info p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* Contact box */
+  .contact-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-top: 20px;
+  }
+  .contact-box p { color: var(--text-muted); font-size: 14px; margin-bottom: 8px; }
+  .contact-box a { color: var(--gold); text-decoration: none; font-weight: 500; }
+  .contact-box a:hover { text-decoration: underline; }
+
+  /* Notice */
+  .notice {
+    background: rgba(52,231,228,0.05);
+    border: 1px solid rgba(52,231,228,0.2);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: var(--text-muted);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .notice-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-dim);
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  footer strong { color: var(--text-muted); }
+</style>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">🚗</div>
+    <span class="logo-name">CarSpot</span>
+  </div>
+  <h1>Politique de Confidentialité</h1>
+  <p class="meta">Dernière mise à jour : <span>14 juillet 2026</span> &nbsp;·&nbsp; Version 1.0</p>
+</header>
+
+<div class="wrapper">
+
+  <nav class="toc" aria-label="Table des matières">
+    <h2>Sommaire</h2>
+    <ol>
+      <li><a href="#responsable">Responsable du traitement</a></li>
+      <li><a href="#donnees">Données collectées</a></li>
+      <li><a href="#finalites">Finalités & bases légales</a></li>
+      <li><a href="#tiers">Tiers & sous-traitants</a></li>
+      <li><a href="#conservation">Conservation des données</a></li>
+      <li><a href="#droits">Vos droits (RGPD)</a></li>
+      <li><a href="#mineurs">Mineurs</a></li>
+      <li><a href="#contact">Contact & réclamations</a></li>
+    </ol>
+  </nav>
+
+  <section id="responsable">
+    <p class="section-label">01</p>
+    <h2>Responsable du traitement</h2>
+    <p>CarSpot est édité par <strong>Dorian Meschi</strong>, entrepreneur individuel domicilié en France. En tant qu'utilisateur de l'application CarSpot (iOS / Android), vous confiez vos données à ce responsable de traitement.</p>
+    <p>Contact : <a href="mailto:dorian.meschi@gmail.com" style="color:var(--gold)">dorian.meschi@gmail.com</a></p>
+  </section>
+
+  <section id="donnees">
+    <p class="section-label">02</p>
+    <h2>Données collectées</h2>
+    <p>CarSpot collecte uniquement les données nécessaires au fonctionnement du jeu. Voici un tableau exhaustif :</p>
+
+    <div style="overflow-x:auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Donnée</th>
+            <th>Source</th>
+            <th>Obligatoire</th>
+            <th>Stockage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Adresse e-mail</strong></td>
+            <td>Inscription</td>
+            <td><span class="tag tag-gold">Oui</span></td>
+            <td>Supabase Auth</td>
+          </tr>
+          <tr>
+            <td><strong>Pseudonyme</strong></td>
+            <td>Inscription</td>
+            <td><span class="tag tag-gold">Oui</span></td>
+            <td>Supabase</td>
+          </tr>
+          <tr>
+            <td><strong>Localisation GPS</strong></td>
+            <td>Lors d'un spot</td>
+            <td><span class="tag tag-gold">Oui</span></td>
+            <td>Supabase — coordonnées arrondies à 3 décimales</td>
+          </tr>
+          <tr>
+            <td><strong>Photos de véhicules</strong></td>
+            <td>Caméra in-app</td>
+            <td><span class="tag tag-gold">Oui</span></td>
+            <td>Supabase Storage</td>
+          </tr>
+          <tr>
+            <td><strong>Empreinte de plaque</strong></td>
+            <td>Saisie optionnelle</td>
+            <td><span class="tag tag-muted">Non</span></td>
+            <td>Hash SHA-256 uniquement — jamais la plaque en clair</td>
+          </tr>
+          <tr>
+            <td><strong>Score & classement</strong></td>
+            <td>Calcul serveur</td>
+            <td><span class="tag tag-teal">Auto</span></td>
+            <td>Supabase</td>
+          </tr>
+          <tr>
+            <td><strong>Identifiant appareil</strong></td>
+            <td>Automatique</td>
+            <td><span class="tag tag-teal">Auto</span></td>
+            <td>RevenueCat (gestion abonnement)</td>
+          </tr>
+          <tr>
+            <td><strong>Données publicitaires</strong></td>
+            <td>Automatique (version gratuite)</td>
+            <td><span class="tag tag-muted">Non</span></td>
+            <td>Google AdMob — non-personnalisées uniquement</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notice">
+      <span class="notice-icon">🔒</span>
+      <span>Les plaques d'immatriculation ne sont <strong>jamais stockées en clair</strong>. Seul un hash cryptographique irréversible (SHA-256 avec sel) est conservé, dans l'unique but de détecter les doublons de spots.</span>
+    </div>
+  </section>
+
+  <section id="finalites">
+    <p class="section-label">03</p>
+    <h2>Finalités & bases légales</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Finalité</th>
+          <th>Base légale (RGPD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Authentification et gestion du compte</td>
+          <td>Exécution du contrat (Art. 6.1.b)</td>
+        </tr>
+        <tr>
+          <td>Enregistrement et affichage des spots</td>
+          <td>Exécution du contrat (Art. 6.1.b)</td>
+        </tr>
+        <tr>
+          <td>Calcul des scores et classement</td>
+          <td>Exécution du contrat (Art. 6.1.b)</td>
+        </tr>
+        <tr>
+          <td>Lutte contre la triche (vérification géo/temporelle)</td>
+          <td>Intérêt légitime (Art. 6.1.f)</td>
+        </tr>
+        <tr>
+          <td>Affichage de publicités (version gratuite)</td>
+          <td>Consentement (Art. 6.1.a)</td>
+        </tr>
+        <tr>
+          <td>Gestion de l'abonnement CarSpot Pro</td>
+          <td>Exécution du contrat (Art. 6.1.b)</td>
+        </tr>
+        <tr>
+          <td>Amélioration du service & statistiques agrégées</td>
+          <td>Intérêt légitime (Art. 6.1.f)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Les coordonnées GPS sont affichées de manière <strong>approximative</strong> (arrondies) et publiées avec un <strong>délai de 10 minutes</strong> après la capture, afin de protéger la vie privée des utilisateurs.</p>
+  </section>
+
+  <section id="tiers">
+    <p class="section-label">04</p>
+    <h2>Tiers & sous-traitants</h2>
+    <p>CarSpot fait appel aux prestataires suivants, chacun soumis à des garanties contractuelles conformes au RGPD :</p>
+
+    <div class="party">
+      <div class="party-icon">🗄️</div>
+      <div class="party-info">
+        <h3>Supabase (Supabase Inc. — USA)</h3>
+        <p>Base de données, authentification, stockage de photos et fonctions serveur. Données hébergées en Europe (Frankfurt). DPA signé. <a href="https://supabase.com/privacy" style="color:var(--teal);font-size:12px">Politique de confidentialité →</a></p>
+      </div>
+    </div>
+    <div class="party">
+      <div class="party-icon">📍</div>
+      <div class="party-info">
+        <h3>Apple Maps (Apple Inc. — USA)</h3>
+        <p>Affichage de la carte interactive. Apple ne relie pas les données de carte à votre identité Apple. <a href="https://www.apple.com/privacy/" style="color:var(--teal);font-size:12px">Politique Apple →</a></p>
+      </div>
+    </div>
+    <div class="party">
+      <div class="party-icon">📣</div>
+      <div class="party-info">
+        <h3>Google AdMob (Google LLC — USA)</h3>
+        <p>Publicités dans la version gratuite. CarSpot utilise exclusivement des publicités <strong>non-personnalisées</strong> (requestNonPersonalizedAdsOnly). <a href="https://policies.google.com/privacy" style="color:var(--teal);font-size:12px">Politique Google →</a></p>
+      </div>
+    </div>
+    <div class="party">
+      <div class="party-icon">💳</div>
+      <div class="party-info">
+        <h3>RevenueCat (RevenueCat Inc. — USA)</h3>
+        <p>Gestion des abonnements CarSpot Pro. Ne traite que des identifiants anonymes et l'état de l'abonnement. <a href="https://www.revenuecat.com/privacy" style="color:var(--teal);font-size:12px">Politique RevenueCat →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="conservation">
+    <p class="section-label">05</p>
+    <h2>Conservation des données</h2>
+    <table class="data-table">
+      <thead>
+        <tr><th>Donnée</th><th>Durée de conservation</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Compte utilisateur</td><td>Jusqu'à suppression du compte + 30 jours</td></tr>
+        <tr><td>Spots & photos</td><td>Durée de vie du compte + 30 jours</td></tr>
+        <tr><td>Logs de sécurité</td><td>12 mois</td></tr>
+        <tr><td>Données publicitaires</td><td>Gérées par Google AdMob (13 mois max)</td></tr>
+        <tr><td>Données d'abonnement</td><td>Durée légale de conservation comptable (10 ans)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="droits">
+    <p class="section-label">06</p>
+    <h2>Vos droits (RGPD)</h2>
+    <p>Conformément au Règlement Général sur la Protection des Données (UE 2016/679), vous disposez des droits suivants :</p>
+    <div class="rights-grid">
+      <div class="right-card">
+        <div class="icon">👁</div>
+        <h3>Accès</h3>
+        <p>Obtenir une copie de vos données personnelles</p>
+      </div>
+      <div class="right-card">
+        <div class="icon">✏️</div>
+        <h3>Rectification</h3>
+        <p>Corriger des données inexactes ou incomplètes</p>
+      </div>
+      <div class="right-card">
+        <div class="icon">🗑️</div>
+        <h3>Effacement</h3>
+        <p>Supprimer votre compte et toutes vos données</p>
+      </div>
+      <div class="right-card">
+        <div class="icon">⏸️</div>
+        <h3>Limitation</h3>
+        <p>Limiter le traitement de vos données</p>
+      </div>
+      <div class="right-card">
+        <div class="icon">📦</div>
+        <h3>Portabilité</h3>
+        <p>Exporter vos données dans un format lisible</p>
+      </div>
+      <div class="right-card">
+        <div class="icon">🚫</div>
+        <h3>Opposition</h3>
+        <p>Vous opposer à certains traitements</p>
+      </div>
+    </div>
+    <p>Pour exercer ces droits, contactez-nous à l'adresse indiquée ci-dessous. Nous répondrons dans un délai maximum de <strong>30 jours</strong>.</p>
+  </section>
+
+  <section id="mineurs">
+    <p class="section-label">07</p>
+    <h2>Mineurs</h2>
+    <p>CarSpot est destiné aux personnes âgées de <strong>13 ans ou plus</strong>. Nous ne collectons pas sciemment de données concernant des enfants de moins de 13 ans. Si vous êtes parent ou tuteur légal et pensez que votre enfant nous a fourni des données personnelles, contactez-nous immédiatement pour les faire supprimer.</p>
+  </section>
+
+  <section id="contact">
+    <p class="section-label">08</p>
+    <h2>Contact & réclamations</h2>
+    <p>Pour toute question relative à vos données personnelles ou pour exercer vos droits :</p>
+    <div class="contact-box">
+      <p><strong>Dorian Meschi — Responsable du traitement</strong></p>
+      <p>Email : <a href="mailto:dorian.meschi@gmail.com">dorian.meschi@gmail.com</a></p>
+      <p>Objet suggéré : <em>"[CarSpot] Demande RGPD"</em></p>
+    </div>
+    <p style="margin-top:20px">Vous avez également le droit d'introduire une réclamation auprès de la <strong>CNIL</strong> (Commission Nationale de l'Informatique et des Libertés) : <a href="https://www.cnil.fr" style="color:var(--gold)">www.cnil.fr</a></p>
+  </section>
+
+</div>
+
+<footer>
+  <strong>CarSpot</strong> &nbsp;·&nbsp; Politique de Confidentialité v1.0 &nbsp;·&nbsp; 14 juillet 2026<br>
+  <span>Cette page est accessible à l'adresse fournie à Apple lors de la soumission App Store.</span>
+</footer>
